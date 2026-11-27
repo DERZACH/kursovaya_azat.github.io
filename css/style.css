@@ -1,0 +1,49 @@
+:root {
+    --primary-color: #2c4c3b; /* Глубокий библиотечный зеленый */
+    --accent-color: #d4a373;  /* Теплый книжный бежевый */
+    --bg-light: #f8f9fa;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+.navbar-custom {
+    background-color: var(--primary-color);
+}
+
+.hero-section {
+    background: linear-gradient(rgba(44, 76, 59, 0.8), rgba(44, 76, 59, 0.8)), url('../img/hero-lib.jpg') center/cover no-repeat;
+    color: white;
+    padding: 100px 0;
+}
+
+.btn-library {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+.btn-library:hover {
+    background-color: #1e3529;
+    color: white;
+}
+
+.book-card img {
+    height: 360px;           
+    object-fit: contain;      
+    background-color: #f4f5f7; 
+    padding: 12px;            
+}
+
+footer {
+    background-color: #1f2421;
+    color: #ccc;
+}

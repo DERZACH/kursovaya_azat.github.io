@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Городская библиотека им. А.С. Пушкина</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/lb-icon.png">
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">📚 ГорБиблиотека</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог книг</a></li>
+                    <li class="nav-item"><a class="nav-link" href="events.html">Афиша</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacts.html">Читателям и контакты</a></li>
+                </ul>
+                <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#shelfModal">
+                    Моя полка <span id="shelfCount" class="badge bg-warning text-dark">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Главный баннер -->
+        <section class="hero-section text-center">
+            <div class="container">
+                <h1 class="display-4 fw-bold mb-3">Откройте мир знаний и вдохновения</h1>
+                <p class="lead mb-4">Более 50 000 книг, уютные читальные залы, бесплатный Wi-Fi и встречи с авторами.</p>
+                <a href="catalog.html" class="btn btn-warning btn-lg px-4 fw-semibold">Перейти в каталог</a>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">Почему выбирают нас</h2>
+                <div class="row g-4 text-center">
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm p-4">
+                            <div class="fs-1 mb-2">📖</div>
+                            <h5>Огромный фонд</h5>
+                            <p class="text-muted">От мировой классики до современных бестселлеров и редких научных изданий.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm p-4">
+                            <div class="fs-1 mb-2">💻</div>
+                            <h5>Коворкинг-зона</h5>
+                            <p class="text-muted">Удобные места для работы и учебы с розетками и высокоскоростным интернетом.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm p-4">
+                            <div class="fs-1 mb-2">🎭</div>
+                            <h5>Культурный центр</h5>
+                            <p class="text-muted">Еженедельные лекции, литературные вечера и мастер-классы для всех возрастов.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Новинки недели -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Популярное в этом месяце</h2>
+                    <a href="catalog.html" class="btn btn-outline-dark btn-sm">Весь каталог →</a>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card book-card h-100 shadow-sm">
+                            <img src="img/book1.jpg" class="card-img-top" alt="Книга 1">
+                            <div class="card-body">
+                                <span class="badge bg-secondary mb-2">Классика</span>
+                                <h5 class="card-title">Мастер и Маргарита</h5>
+                                <p class="card-text text-muted">Михаил Булгаков</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card book-card h-100 shadow-sm">
+                            <img src="img/book2.jpg" class="card-img-top" alt="Книга 2">
+                            <div class="card-body">
+                                <span class="badge bg-secondary mb-2">Фантастика</span>
+                                <h5 class="card-title">Дюна</h5>
+                                <p class="card-text text-muted">Фрэнк Герберт</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card book-card h-100 shadow-sm">
+                            <img src="img/book3.jpg" class="card-img-top" alt="Книга 3">
+                            <div class="card-body">
+                                <span class="badge bg-secondary mb-2">Научпоп</span>
+                                <h5 class="card-title">Краткая история времени</h5>
+                                <p class="card-text text-muted">Стивен Хокинг</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно "Моя полка" -->
+    <div class="modal fade" id="shelfModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ваша книжная полка</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="shelfList" class="list-group">
+                        <li class="list-group-item text-muted">Список пока пуст</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">© 2026 Городская центральная библиотека. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог книг — ГорБиблиотека</title>
+    <link rel="icon" type="image/png" href="img/lb-icon.png">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">📚 ГорБиблиотека</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="catalog.html">Каталог книг</a></li>
+                    <li class="nav-item"><a class="nav-link" href="events.html">Афиша</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacts.html">Читателям и контакты</a></li>
+                </ul>
+                <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#shelfModal">
+                    Моя полка <span id="shelfCount" class="badge bg-warning text-dark">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+            <h1 class="mb-4">Электронный каталог</h1>
+
+            <!-- Панель поиска и фильтрации -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Поиск по названию или автору...">
+                </div>
+                <div class="col-md-6 d-flex gap-2 flex-wrap">
+                    <button class="btn btn-dark filter-btn active" data-genre="all">Все жанры</button>
+                    <button class="btn btn-outline-dark filter-btn" data-genre="classic">Классика</button>
+                    <button class="btn btn-outline-dark filter-btn" data-genre="scifi">Фантастика</button>
+                    <button class="btn btn-outline-dark filter-btn" data-genre="science">Научпоп</button>
+                </div>
+            </div>
+
+            <!-- Сетка книг -->
+            <div class="row g-4" id="booksContainer">
+                <!-- Книга 1 -->
+                <div class="col-md-4 book-item" data-genre="classic">
+                    <div class="card book-card h-100 shadow-sm">
+                        <img src="img/book1.jpg" class="card-img-top" alt="Обложка">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-secondary align-self-start mb-2">Классика</span>
+                            <h5 class="card-title book-title">Мастер и Маргарита</h5>
+                            <p class="card-text text-muted book-author">Михаил Булгаков</p>
+                            <div class="mt-auto d-flex gap-2">
+                                <button class="btn btn-library btn-sm flex-grow-1" onclick="openBookingModal('Мастер и Маргарита')">Забронировать</button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="addToShelf('Мастер и Маргарита')">+ На полку</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Книга 2 -->
+                <div class="col-md-4 book-item" data-genre="scifi">
+                    <div class="card book-card h-100 shadow-sm">
+                        <img src="img/book2.jpg" class="card-img-top" alt="Обложка">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-secondary align-self-start mb-2">Фантастика</span>
+                            <h5 class="card-title book-title">Дюна</h5>
+                            <p class="card-text text-muted book-author">Фрэнк Герберт</p>
+                            <div class="mt-auto d-flex gap-2">
+                                <button class="btn btn-library btn-sm flex-grow-1" onclick="openBookingModal('Дюна')">Забронировать</button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="addToShelf('Дюна')">+ На полку</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Книга 3 -->
+                <div class="col-md-4 book-item" data-genre="science">
+                    <div class="card book-card h-100 shadow-sm">
+                        <img src="img/book3.jpg" class="card-img-top" alt="Обложка">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-secondary align-self-start mb-2">Научпоп</span>
+                            <h5 class="card-title book-title">Краткая история времени</h5>
+                            <p class="card-text text-muted book-author">Стивен Хокинг</p>
+                            <div class="mt-auto d-flex gap-2">
+                                <button class="btn btn-library btn-sm flex-grow-1" onclick="openBookingModal('Краткая история времени')">Забронировать</button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="addToShelf('Краткая история времени')">+ На полку</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Книга 4 -->
+                <div class="col-md-4 book-item" data-genre="classic">
+                    <div class="card book-card h-100 shadow-sm">
+                        <img src="img/book4.jpg" class="card-img-top" alt="Обложка">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-secondary align-self-start mb-2">Классика</span>
+                            <h5 class="card-title book-title">Преступление и наказание</h5>
+                            <p class="card-text text-muted book-author">Фёдор Достоевский</p>
+                            <div class="mt-auto d-flex gap-2">
+                                <button class="btn btn-library btn-sm flex-grow-1" onclick="openBookingModal('Преступление и наказание')">Забронировать</button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="addToShelf('Преступление и наказание')">+ На полку</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Книга 5 -->
+                <div class="col-md-4 book-item" data-genre="scifi">
+                    <div class="card book-card h-100 shadow-sm">
+                        <img src="img/book5.jpg" class="card-img-top" alt="Обложка">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-secondary align-self-start mb-2">Фантастика</span>
+                            <h5 class="card-title book-title">451 градус по Фаренгейту</h5>
+                            <p class="card-text text-muted book-author">Рэй Брэдбери</p>
+                            <div class="mt-auto d-flex gap-2">
+                                <button class="btn btn-library btn-sm flex-grow-1" onclick="openBookingModal('451 градус по Фаренгейту')">Забронировать</button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="addToShelf('451 градус по Фаренгейту')">+ На полку</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Книга 6 -->
+                <div class="col-md-4 book-item" data-genre="science">
+                    <div class="card book-card h-100 shadow-sm">
+                        <img src="img/book6.jpg" class="card-img-top" alt="Обложка">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-secondary align-self-start mb-2">Научпоп</span>
+                            <h5 class="card-title book-title">Sapiens. Краткая история человечества</h5>
+                            <p class="card-text text-muted book-author">Юваль Ной Харари</p>
+                            <div class="mt-auto d-flex gap-2">
+                                <button class="btn btn-library btn-sm flex-grow-1" onclick="openBookingModal('Sapiens')">Забронировать</button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="addToShelf('Sapiens')">+ На полку</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно бронирования -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Бронирование книги</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Вы выбрали книгу: <strong id="selectedBookTitle"></strong></p>
+                    <form id="bookingForm">
+                        <div class="mb-3">
+                            <label class="form-label">Номер читательского билета</label>
+                            <input type="text" class="form-control" id="ticketNumber" placeholder="Например: ЧБ-1045" required>
+                        </div>
+                        <button type="submit" class="btn btn-library w-100">Подтвердить бронь</button>
+                    </form>
+                    <div id="bookingAlert" class="alert alert-success mt-3 d-none">
+                        Книга успешно забронирована! Она будет ждать вас на стойке выдачи в течение 3 дней.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно "Моя полка" -->
+    <div class="modal fade" id="shelfModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ваша книжная полка</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="shelfList" class="list-group">
+                        <li class="list-group-item text-muted">Список пока пуст</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">© 2026 Городская центральная библиотека. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Афиша — ГорБиблиотека</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/lb-icon.png">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">📚 ГорБиблиотека</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог книг</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="events.html">Афиша</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacts.html">Читателям и контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+            <h1 class="mb-4">Ближайшие мероприятия</h1>
+
+            <!-- Главное событие -->
+            <div class="card mb-4 shadow-sm overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <img src="img/event1.jpg" class="img-fluid h-100 object-fit-cover" alt="Мероприятие">
+                    </div>
+                    <div class="col-md-7">
+                        <div class="card-body p-4">
+                            <span class="badge bg-success mb-2">Вход свободный</span>
+                            <h3 class="card-title">Книжный клуб: обсуждаем современную прозу</h3>
+                            <p class="text-muted">📅 28 ноября, 18:30 | 📍 Большой читальный зал</p>
+                            <p class="card-text">Приглашаем всех любителей литературы за чашкой чая обсудить главные книжные новинки этого года, поделиться впечатлениями и найти единомышленников.</p>
+                            <button class="btn btn-library" onclick="this.textContent='Вы записаны ✓'; this.classList.replace('btn-library', 'btn-success');">Записаться на встречу</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Список других событий -->
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm p-3">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">Лекция</span>
+                            <h5 class="card-title">История книгопечатания: от Гутенберга до цифры</h5>
+                            <p class="text-muted small">📅 2 декабря, 17:00 | 📍 Конференц-зал</p>
+                            <p class="card-text">Увлекательная лекция о том, как менялись книги на протяжении столетий.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm p-3">
+                        <div class="card-body">
+                            <span class="badge bg-warning text-dark mb-2">Мастер-класс</span>
+                            <h5 class="card-title">Основы каллиграфии и леттеринга</h5>
+                            <p class="text-muted small">📅 5 декабря, 15:00 | 📍 Арт-пространство</p>
+                            <p class="card-text">Научимся красиво оформлять закладки и открытки перьевыми ручками.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">© 2026 Городская центральная библиотека. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

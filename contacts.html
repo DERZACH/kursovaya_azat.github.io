@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Читателям и контакты — ГорБиблиотека</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/lb-icon.png">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">📚 ГорБиблиотека</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог книг</a></li>
+                    <li class="nav-item"><a class="nav-link" href="events.html">Афиша</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contacts.html">Читателям и контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+            <h1 class="mb-4">Информация для читателей</h1>
+
+            <div class="row g-5">
+                <!-- Левая колонка: Калькулятор срока возврата (JS Функция 5) + График -->
+                <div class="col-md-6">
+                    <div class="card shadow-sm p-4 mb-4">
+                        <h4 class="mb-3">📅 Калькулятор срока возврата книги</h4>
+                        <p class="text-muted small">Книги выдаются на 14 дней. Выберите дату получения, чтобы узнать крайний срок сдачи:</p>
+                        <div class="mb-3">
+                            <label for="borrowDate" class="form-label">Дата выдачи книги:</label>
+                            <input type="date" id="borrowDate" class="form-control">
+                        </div>
+                        <button class="btn btn-library mb-3" onclick="calculateReturnDate()">Рассчитать дату возврата</button>
+                        <div id="returnResult" class="alert alert-info d-none"></div>
+                    </div>
+
+                    <div class="card shadow-sm p-4">
+                        <h4>📍 Режим работы и адрес</h4>
+                        <ul class="list-unstyled mt-3 mb-0">
+                            <li class="mb-2"><strong>Адрес:</strong> ул. Центральная, д. 15</li>
+                            <li class="mb-2"><strong>Телефон:</strong> +7 (8352) 55-44-33</li>
+                            <li class="mb-2"><strong>Вт – Пт:</strong> 10:00 – 20:00</li>
+                            <li class="mb-2"><strong>Сб – Вс:</strong> 10:00 – 18:00</li>
+                            <li class="text-danger"><strong>Понедельник:</strong> выходной день</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Форма оформления читательского билета (JS Функция 6) -->
+                <div class="col-md-6">
+                    <div class="card shadow-sm p-4">
+                        <h4 class="mb-3">Онлайн-заявка на читательский билет</h4>
+                        <p class="text-muted small">Заполните анкету заранее, чтобы получить билет за 2 минуты при визите.</p>
+                        <form id="readerForm">
+                            <div class="mb-3">
+                                <label class="form-label">ФИО полностью</label>
+                                <input type="text" class="form-control" id="readerName" required placeholder="Иванов Иван Иванович">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Электронная почта</label>
+                                <input type="email" class="form-control" id="readerEmail" required placeholder="ivanov@mail.ru">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Телефон</label>
+                                <input type="tel" class="form-control" id="readerPhone" required placeholder="+7 (999) 000-00-00">
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="agreeCheck" required>
+                                <label class="form-check-label small" for="agreeCheck">Согласен с правилами пользования библиотекой</label>
+                            </div>
+                            <button type="submit" class="btn btn-library w-100">Отправить заявку</button>
+                        </form>
+                        <div id="readerSuccess" class="alert alert-success mt-3 d-none"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">© 2026 Городская центральная библиотека. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
